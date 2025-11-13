@@ -1,0 +1,25 @@
+# PostgreSQL configuration for Docker
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: rails_user
+  password: rails_password
+  host: db
+  port: 5432
+
+development:
+  <<: *default
+  database: invoice_payment_development
+
+test:
+  <<: *default
+  database: invoice_payment_test
+
+production:
+  <<: *default
+  database: invoice_payment_production
+  username: <%= ENV['DATABASE_USERNAME'] %>
+  password: <%= ENV['DATABASE_PASSWORD'] %>
+  host: <%= ENV['DATABASE_HOST'] %>
+
